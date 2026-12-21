@@ -6,7 +6,7 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     Integer,
-    REAL,
+    Double,
     String,
     Text,
     func,
@@ -35,13 +35,13 @@ class Scene(Base):
     description_ru: Mapped[str] = mapped_column(Text, nullable=False)
     description_en: Mapped[str] = mapped_column(Text, nullable=False)
 
-    animation_speed: Mapped[float] = mapped_column(REAL, nullable=False)
-    radius_orbit_mul: Mapped[float] = mapped_column(REAL, nullable=False)
-    azimuth: Mapped[float] = mapped_column(REAL, nullable=False)
-    elevation: Mapped[float] = mapped_column(REAL, nullable=False)
-    scaled_center_mul_x: Mapped[float] = mapped_column(REAL, nullable=False)
-    scaled_center_mul_y: Mapped[float] = mapped_column(REAL, nullable=False)
-    scaled_center_mul_z: Mapped[float] = mapped_column(REAL, nullable=False)
+    animation_speed: Mapped[float] = mapped_column(Double, nullable=False)
+    radius_orbit_mul: Mapped[float] = mapped_column(Double, nullable=False)
+    azimuth: Mapped[float] = mapped_column(Double, nullable=False)
+    elevation: Mapped[float] = mapped_column(Double, nullable=False)
+    scaled_center_mul_x: Mapped[float] = mapped_column(Double, nullable=False)
+    scaled_center_mul_y: Mapped[float] = mapped_column(Double, nullable=False)
+    scaled_center_mul_z: Mapped[float] = mapped_column(Double, nullable=False)
 
     storage_key_ios: Mapped[str] = mapped_column(Text, nullable=False)
     storage_key_android: Mapped[str] = mapped_column(Text, nullable=False)
