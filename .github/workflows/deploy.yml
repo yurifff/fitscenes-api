@@ -1,0 +1,38 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t fitscenes-api:ci .
+
+      - name: Import check
+        run: |
+          docker run --rm \
+            -e DATABASE_URL=postgresql+asyncpg://x:x@localhost:5432/x \
+            -e CDN_BASE_URL=https://example.invalid \
+            fitscenes-api:ci python -c "import app.main; print('import ok')"
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd ~/fitscenes-api
+            git pull --ff-only
+            docker compose up -d --build api
+            docker compose ps
